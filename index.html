@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stapleford Hairdressing | Hair &amp; Beauty Salon, 76A Derby Road</title>
+    <meta name="description" content="Stapleford Hairdressing - Professional hairdressing and beauty salon at 76A Derby Road, Stapleford. 100% recommended by our clients.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8e4585;
+            --primary-light: #b06aab;
+            --primary-dark: #6a3364;
+            --accent: #f3e5f5;
+            --bg: #fdfafd;
+            --bg-alt: #f9f0f9;
+            --text: #2d1f2d;
+            --text-light: #6b5a6b;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(253,250,253,0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 20px rgba(0,0,0,0.05);
+            padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-light); font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+        .hamburger span { width: 26px; height: 2px; background: var(--text); transition: 0.3s; }
+
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 6rem 2rem 4rem;
+            background: linear-gradient(160deg, var(--accent) 0%, var(--bg) 40%, var(--bg-alt) 100%);
+            position: relative;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 10%; left: 5%;
+            width: 300px; height: 300px; border: 2px solid rgba(142,69,133,0.1);
+            border-radius: 50%; animation: float 8s ease-in-out infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 15%; right: 8%;
+            width: 200px; height: 200px; border: 2px solid rgba(142,69,133,0.08);
+            border-radius: 50%; animation: float 6s ease-in-out infinite reverse;
+        }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; }
+        .hero-badge { display: inline-block; background: var(--primary); color: var(--white); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; }
+        .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.1rem; color: var(--text-light); max-width: 520px; margin: 0 auto 2rem; font-weight: 300; }
+        .btn { display: inline-block; padding: 0.9rem 2.2rem; background: var(--primary); color: var(--white); text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; border: 2px solid var(--primary); }
+        .btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: var(--primary); margin-left: 1rem; }
+        .btn-outline:hover { background: var(--primary); color: var(--white); }
+
+        section { padding: 5rem 2rem; }
+        .section-tag { text-align: center; color: var(--primary); font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; text-align: center; margin-bottom: 0.5rem; }
+        .section-subtitle { text-align: center; color: var(--text-light); font-size: 1rem; font-weight: 300; margin-bottom: 3rem; max-width: 550px; margin-inline: auto; }
+
+        .about { background: var(--white); }
+        .about-container { max-width: 900px; margin: 0 auto; text-align: center; }
+        .about-container p { color: var(--text-light); font-weight: 300; max-width: 700px; margin: 0 auto 1.5rem; font-size: 1.05rem; }
+        .about-stats { display: flex; justify-content: center; gap: 3rem; margin-top: 2.5rem; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--primary); }
+        .stat p { color: var(--text-light); font-size: 0.85rem; font-weight: 400; }
+
+        .services { background: var(--bg-alt); }
+        .services-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .service-card { background: var(--white); padding: 2rem 1.5rem; border-radius: 16px; text-align: center; box-shadow: 0 2px 15px rgba(0,0,0,0.04); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid rgba(142,69,133,0.06); }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(142,69,133,0.1); }
+        .service-icon { width: 60px; height: 60px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem; }
+        .service-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .service-card p { color: var(--text-light); font-size: 0.85rem; font-weight: 300; }
+        .service-card .price { color: var(--primary); font-weight: 600; margin-top: 0.8rem; }
+
+        .reviews { background: var(--white); }
+        .reviews-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .review-card { background: var(--bg); padding: 2rem; border-radius: 16px; position: relative; }
+        .review-card::before { content: '\201C'; font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: var(--primary-light); position: absolute; top: 0.5rem; left: 1.2rem; opacity: 0.3; }
+        .stars { color: var(--primary); font-size: 1rem; margin-bottom: 0.8rem; }
+        .review-card p { color: var(--text-light); font-style: italic; font-size: 0.95rem; margin-bottom: 1rem; font-weight: 300; }
+        .review-author { font-weight: 600; color: var(--text); font-size: 0.9rem; }
+
+        .gallery { background: var(--bg-alt); }
+        .gallery-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .gallery-item { aspect-ratio: 1; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: transform 0.3s; }
+        .gallery-item:hover { transform: scale(1.03); }
+
+        .contact { background: linear-gradient(135deg, #2d1f2d, #4a2e48); color: var(--white); }
+        .contact .section-tag { color: var(--primary-light); }
+        .contact .section-title { color: var(--white); }
+        .contact .section-subtitle { color: rgba(255,255,255,0.6); }
+        .contact-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .contact-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 1rem; color: var(--primary-light); }
+        .contact-info p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; font-weight: 300; }
+        .contact-detail { display: flex; align-items: center; gap: 0.8rem; color: rgba(255,255,255,0.8); margin-bottom: 0.8rem; font-size: 0.95rem; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 0.9rem 1.2rem; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; background: rgba(255,255,255,0.06); color: var(--white); font-family: 'Montserrat', sans-serif; font-size: 0.9rem; margin-bottom: 1rem; outline: none; transition: border-color 0.3s; }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary-light); }
+        .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.35); }
+        .contact-form textarea { height: 120px; resize: vertical; }
+        .contact-form .btn { width: 100%; text-align: center; }
+
+        footer { background: #1a0f1a; color: rgba(255,255,255,0.5); text-align: center; padding: 2rem; font-size: 0.85rem; }
+        footer a { color: var(--primary-light); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        .footer-social { margin-bottom: 1rem; }
+        .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.08); color: var(--primary-light); margin: 0 0.3rem; transition: background 0.3s; text-decoration: none; }
+        .footer-social a:hover { background: var(--primary); color: var(--white); }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { position: fixed; top: 0; right: -100%; width: 70%; height: 100vh; background: var(--bg); flex-direction: column; padding: 5rem 2rem 2rem; gap: 1.5rem; transition: right 0.3s; box-shadow: -5px 0 30px rgba(0,0,0,0.1); }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.1rem; }
+            .hero h1 { font-size: 2.4rem; }
+            .btn-outline { margin-left: 0; margin-top: 0.8rem; }
+            .hero-buttons { display: flex; flex-direction: column; align-items: center; }
+            .about-stats { gap: 2rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            section { padding: 3.5rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="nav-logo">Stapleford Hairdressing</a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge">100% Recommended</div>
+        <h1>Your <span>Neighbourhood</span> Hair &amp; Beauty Salon</h1>
+        <p>Professional hairdressing and beauty services in the heart of Stapleford. Walk-ins welcome at 76A Derby Road.</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn">Book Now</a>
+            <a href="#services" class="btn btn-outline">Our Services</a>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-tag">About Us</div>
+    <h2 class="section-title">Welcome to Stapleford Hairdressing</h2>
+    <div class="about-container">
+        <p>Conveniently located at 76A Derby Road, Stapleford, we are a welcoming hairdressing and beauty salon dedicated to helping you look and feel your very best. Our experienced stylists offer a warm, friendly atmosphere and exceptional results every visit.</p>
+        <p>From classic cuts and stunning colour to beauty treatments and special occasion styling, we offer a full range of services for everyone.</p>
+        <div class="about-stats">
+            <div class="stat"><h3>100%</h3><p>Recommended</p></div>
+            <div class="stat"><h3>5&#9733;</h3><p>Client Rated</p></div>
+            <div class="stat"><h3>76A</h3><p>Derby Road</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">Complete hair and beauty under one roof</p>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">&#9986;</div>
+            <h3>Ladies Cuts</h3>
+            <p>Precision cutting and restyling for all hair types and lengths.</p>
+            <div class="price">From &pound;22</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#127912;</div>
+            <h3>Colour</h3>
+            <p>Full colour, highlights, balayage, and creative colour work.</p>
+            <div class="price">From &pound;38</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#10024;</div>
+            <h3>Blow Dry</h3>
+            <p>Gorgeous blow-dry finishes for everyday or special occasions.</p>
+            <div class="price">From &pound;18</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#128133;</div>
+            <h3>Gents Cuts</h3>
+            <p>Classic and modern men's cuts and grooming services.</p>
+            <div class="price">From &pound;14</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#128142;</div>
+            <h3>Bridal Hair</h3>
+            <p>Wedding day hair styling with trial appointments included.</p>
+            <div class="price">From &pound;50</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#128133;</div>
+            <h3>Beauty Treatments</h3>
+            <p>Waxing, brow shaping, lash tinting, and more to complete your look.</p>
+            <div class="price">From &pound;10</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#127800;</div>
+            <h3>Treatments</h3>
+            <p>Deep conditioning, Olaplex, and hair repair treatments.</p>
+            <div class="price">From &pound;15</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#128134;</div>
+            <h3>Children's Cuts</h3>
+            <p>Fun, friendly haircuts for your little ones in a relaxed setting.</p>
+            <div class="price">From &pound;10</div>
+        </div>
+    </div>
+</section>
+
+<section class="reviews" id="reviews">
+    <div class="section-tag">Testimonials</div>
+    <h2 class="section-title">Client Reviews</h2>
+    <p class="section-subtitle">See why we are 100% recommended</p>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Been coming here for years and wouldn't go anywhere else. The girls are lovely, always make you feel welcome, and the results are always fab."</p>
+            <div class="review-author">Helen M.</div>
+        </div>
+        <div class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Great little salon on Derby Road. Friendly staff, reasonable prices, and they always get my colour spot on. Highly recommended!"</p>
+            <div class="review-author">Jade P.</div>
+        </div>
+        <div class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Took my daughter for her first proper haircut and they were so patient and kind. She loved it! Will definitely be back."</p>
+            <div class="review-author">Lisa K.</div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Visit Us Today</h2>
+    <p class="section-subtitle">Walk-ins welcome or book your appointment</p>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h3>Find Us</h3>
+            <p>We are located in the heart of Stapleford, easy to find on Derby Road with nearby parking.</p>
+            <div class="contact-detail">&#128205; 76A Derby Road, Stapleford</div>
+            <div class="contact-detail">&#128197; Mon-Sat | Walk-ins Welcome</div>
+            <div style="margin-top:1.5rem;">
+                <a href="https://www.facebook.com/StaplefordHairdressing" target="_blank" class="btn" style="font-size:0.85rem;padding:0.7rem 1.5rem;">Follow on Facebook</a>
+            </div>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will be in touch soon.');">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Your Phone Number">
+            <textarea placeholder="How can we help?"></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-social">
+        <a href="https://www.facebook.com/StaplefordHairdressing" target="_blank" aria-label="Facebook">f</a>
+    </div>
+    <p>&copy; 2026 Stapleford Hairdressing. All rights reserved.</p>
+    <p style="margin-top:0.5rem;">Website by <a href="https://innov8workflows.com" target="_blank">Innov8 Workflows</a></p>
+</footer>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    window.addEventListener('scroll', () => {
+        document.querySelector('nav').style.boxShadow = window.scrollY > 50 ? '0 2px 30px rgba(0,0,0,0.1)' : '0 1px 20px rgba(0,0,0,0.05)';
+    });
+</script>
+</body>
+</html>
